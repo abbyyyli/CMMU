@@ -324,7 +324,7 @@ svg .tk{font-size:11.5px}svg .axl{font-size:12px}.g-plot svg{overflow:visible}
 <details class="extra"><summary>Optional: linear demand and the numerical example</summary>
 <p>Linear demand is a straight-line relationship: each additional unit requires the same price reduction. For linear inverse demand, MR has the same vertical intercept and twice the negative slope. This shortcut is specific to linear demand.</p>
 <div class="formula">TR = P × Q; MR = ΔTR / ΔQ<br>P = a − bQ; continuous MR = a − 2bQ<br>D reaches zero at Q = a/b; MR reaches zero at Q = a/(2b)</div>
-<p>In MRU's example, two units at $16 earn $32. Three units at $14 earn $42. The extra unit adds $10: its $14 receipt minus the $4 lost on the other two units. For whole-unit tables, use the actual change in revenue rather than a continuous derivative.</p>
+<p>For example, two units at $16 earn $32. Three units at $14 earn $42. The extra unit adds $10: its $14 receipt minus the $4 lost on the other two units. For whole-unit tables, use the actual change in revenue rather than a continuous derivative.</p>
 </details>
 <details class="graph-guide"><summary>How to build this graph</summary>
 <ol class="steps">
@@ -337,14 +337,14 @@ svg .tk{font-size:11.5px}svg .axl{font-size:12px}.g-plot svg{overflow:visible}
 <p class="key">Class drug graph: mark MR–MC at (80, 0.50), D at (80, 12.50), and ATC at (80, 2.50). These points share the same output but play different roles.</p>
 </details>
 
-<h2 id="water">3. The professor's whole-gallon decision</h2>
+<h2 id="water">3. The whole-gallon decision</h2>
 <p class="sub">Compare the benefit and cost of the next unit, rather than chasing the largest revenue.</p>
 <p>The class example makes the marginal decision concrete. The fourth gallon still increases profit; the fifth reduces it. The best listed choice is therefore <b>four gallons per day at $7</b>, with <b>$11/day profit</b>.</p>
 <p>Revenue keeps rising beyond the best output, but additional production also costs resources. <b>More sales need not mean more profit.</b> When quantities come in whole units, the decision can switch from a profitable extra unit to an unprofitable one without any row having exactly equal MR and MC.</p>
 <div data-widget="water"></div>
 <p>At the chosen output, price lies above ATC, so the firm earns a profit. The vertical gap between P and ATC is profit per gallon; the rectangle's width is the number of gallons. Fixed cost is paid even with zero production in this short-run example, so shutdown can be worse than operating.</p>
-<details class="extra"><summary>Optional: professor's full table and calculations</summary>
-<div class="tbl"><table class="oil" aria-label="Professor's monopoly table, quantities in gallons per day"><thead><tr><th>Q/day</th><th>P</th><th>TR</th><th>FC</th><th>VC</th><th>TC</th><th>MR</th><th>MC</th><th>Profit/day</th></tr></thead><tbody>
+<details class="extra"><summary>Optional: full table and calculations</summary>
+<div class="tbl"><table class="oil" aria-label="Monopoly table, quantities in gallons per day"><thead><tr><th>Q/day</th><th>P</th><th>TR</th><th>FC</th><th>VC</th><th>TC</th><th>MR</th><th>MC</th><th>Profit/day</th></tr></thead><tbody>
 <tr><td>0</td><td>11</td><td>0</td><td>10</td><td>0</td><td>10</td><td>N/A</td><td>N/A</td><td>−10</td></tr>
 <tr><td>1</td><td>10</td><td>10</td><td>10</td><td>1</td><td>11</td><td>10</td><td>1</td><td>−1</td></tr>
 <tr><td>2</td><td>9</td><td>18</td><td>10</td><td>2</td><td>12</td><td>8</td><td>1</td><td>6</td></tr>
@@ -354,7 +354,7 @@ svg .tk{font-size:11.5px}svg .axl{font-size:12px}.g-plot svg{overflow:visible}
 <tr><td>6</td><td>5</td><td>30</td><td>10</td><td>16</td><td>26</td><td>0</td><td>5</td><td>4</td></tr>
 <tr><td>7</td><td>4</td><td>28</td><td>10</td><td>22</td><td>32</td><td>−2</td><td>6</td><td>−4</td></tr>
 <tr><td>8</td><td>3</td><td>24</td><td>10</td><td>33</td><td>43</td><td>−4</td><td>11</td><td>−19</td></tr></tbody></table></div>
-<p class="note-small">Class table, slides 2–6. P is dollars/gallon; MR and MC are dollars per extra gallon; TR, FC, VC, TC, and profit are dollars/day.</p>
+<p class="note-small">P is dollars/gallon; MR and MC are dollars per extra gallon; TR, FC, VC, TC, and profit are dollars/day.</p>
 
 <p>The fourth gallon adds 4−3=$1 to profit; the fifth adds 2−4=−$2. Revenue peaks at both Q=5 and Q=6, where profits are $9 and $4, below $11 at Q=4. Fixed cost is $10/day, so shutdown loses $10/day.</p>
 <div class="formula">ATC(4) = TC / Q = 17 / 4 = $4.25<br>Profit = (P − ATC)Q = (7 − 4.25) × 4 = $11/day</div>
@@ -367,14 +367,14 @@ svg .tk{font-size:11.5px}svg .axl{font-size:12px}.g-plot svg{overflow:visible}
 <div class="flow"><span>Define product, buyers and period</span><i>→</i><span>Estimate D</span><i>→</i><span>Construct TR and MR</span><i>→</i><span>Combine with MC</span><i>→</i><span>Choose Q, read P</span><i>→</i><span>Check ATC and profit</span></div>
 <p>Costs alone cannot identify the monopoly price. For any proposed Q, D gives its feasible common price; the most profitable Q also depends on MR and MC. Observed price/quantity pairs need not trace one stable demand curve if costs, substitution, or other conditions changed.</p>
 <div data-widget="monopoly" data-preset="drug"></div>
-<div class="three"><div><b>Output and price</b><p>MR=MC=$0.50 at <b>80 million pills</b>. Move up to D: <b>P=$12.50</b>.</p></div><div><b>Average total cost</b><p>The slide labels it AC. At that output, <b>ATC=$2.50</b>, so profit is $10/pill.</p></div><div><b>Total profit</b><p>TR=$1,000 million; TC=$200 million. Profit=<b>$800 million</b>.</p></div></div>
+<div class="three"><div><b>Output and price</b><p>MR=MC=$0.50 at <b>80 million pills</b>. Move up to D: <b>P=$12.50</b>.</p></div><div><b>Average total cost</b><p>It is also written AC. At that output, <b>ATC=$2.50</b>, so profit is $10/pill.</p></div><div><b>Total profit</b><p>TR=$1,000 million; TC=$200 million. Profit=<b>$800 million</b>.</p></div></div>
 <p>The graph separates three roles: <b>MC helps choose output, D determines its price, and ATC determines profit or loss</b>. Even a price well above MC can coexist with a loss if average total cost is higher still. In the class example, markup is $12 per pill, while profit per pill is $10.</p>
-<p class="note-small">Class drug example, slides 9–11. Quantity is in millions of pills; no sales period is specified.</p>
+<p class="note-small">Quantity is in millions of pills; no sales period is specified.</p>
 <p class="hint"><b>中文邏輯</b><span>D 先回答各價格下能賣多少；MR、MC 再選最賺的產量。價格減 MC 是加價，價格減 ATC 才是每單位利潤。</span></p>
 
 <h2 id="markup">5. Elasticity, markup, and cost changes</h2>
 <p class="sub">Less price sensitivity can support a larger markup; a steeper line alone is not enough.</p>
-<p><b>Elasticity</b><span class="zh">需求彈性</span> measures percentage quantity response to percentage price change. Fewer close substitutes can make buyers less responsive. MRU's medicine discussion adds two mechanisms: serious illness can increase the priority of treatment, and third-party payment can reduce the user's sensitivity to the bill.</p>
+<p><b>Elasticity</b><span class="zh">需求彈性</span> measures percentage quantity response to percentage price change. Fewer close substitutes can make buyers less responsive. For medicine, two more mechanisms matter: serious illness can increase the priority of treatment, and third-party payment can reduce the user's sensitivity to the bill.</p>
 <div data-widget="elasticity" data-readout="optional"></div>
 <p><b>The intuition:</b> when buyers can easily switch, a price increase loses many sales and the seller's markup is constrained. With weaker substitutes, the seller can sustain a larger gap between price and MC. In the class comparison, “relatively inelastic” means less responsive than the other demand case.</p>
 <p>The standard positive-MC interior optimum remains on the <b>elastic part of demand</b>. On an inelastic part, reducing output and raising price would increase revenue while reducing variable cost, so the seller would want to change its choice.</p>
@@ -384,7 +384,7 @@ svg .tk{font-size:11.5px}svg .axl{font-size:12px}.g-plot svg{overflow:visible}
 </details>
 
 
-<p>MRU's historical airline puzzle contrasts a Washington–Dallas ticket with a longer Washington–San Francisco journey through Dallas. Fewer convenient alternatives for the hub destination can support a larger markup. Distance alone does not determine fares.</p>
+<p>A historical airline puzzle contrasts a Washington–Dallas ticket with a longer Washington–San Francisco journey through Dallas. Fewer convenient alternatives for the hub destination can support a larger markup. Distance alone does not determine fares.</p>
 <div class="tbl"><table><thead><tr><th>Change</th><th>Curve logic</th><th>Result, conditional on operating</th></tr></thead><tbody>
 <tr><td>Higher per-unit input cost</td><td>MC rises; D and MR stay fixed.</td><td>Lower Q and higher P in the linear-demand, constant-MC model.</td></tr>
 <tr><td>Higher unavoidable fixed cost</td><td>ATC rises; MC stays fixed.</td><td>Same optimal Q and P, lower profit.</td></tr>
@@ -402,13 +402,13 @@ svg .tk{font-size:11.5px}svg .axl{font-size:12px}.g-plot svg{overflow:visible}
 <div data-widget="monopoly" data-preset="office" data-readout="optional"></div>
 <p>The monopoly price transfers some surplus from buyers to the seller. It also prevents trades that would create value because the buyer's willingness to pay exceeds the resource cost. <b>The transfer changes who receives the gains; the missing trades reduce total gains.</b> That is why all lost consumer surplus cannot be labeled DWL.</p>
 <p>Higher fixed cost can turn profit into a loss without changing the marginal output choice. If that fixed cost is unavoidable now, operating may still lose less than shutting down. Conversely, pricing at MC can serve efficient output while leaving fixed cost uncovered; efficient allocation and financing are separate questions.</p>
-<details class="extra"><summary>Optional: follow the MRU numerical example</summary>
+<details class="extra"><summary>Optional: a numerical example</summary>
 <p>With P=100−2Q, MC=20 and FC=100: Qm=20, Pm=60, ATC=25, profit=700, CS=400, PS=800 and DWL=400. Efficient Q=40 raises CS+PS from 1,200 to 1,600 before common fixed cost. Consumers lose 1,200: 800 transfers to the seller and 400 disappears.</p>
 <p>At FC=1,000, output and price stay unchanged, but ATC becomes 70 and profit becomes −200. Operating still beats losing the unavoidable 1,000 through shutdown.</p>
 </details>
 <div class="pair"><div><b>Static allocation</b><p>Use existing knowledge and resources efficiently. The diagram measures lost current trades.</p></div><div><b>Dynamic incentives</b><p>Expected patent profits may encourage innovation. Whether extra innovation outweighs access costs requires evidence.</p></div></div>
 <p>Patent buyouts and innovation prizes attempt to reward discovery separately from a high per-unit price. Their evaluation also requires financing, administration, and incentive effects. A possible innovation benefit does not validate every protected monopoly.</p>
-<p class="note-small">MRU Office Hours example. Surplus excludes fixed cost; economic profit deducts it.</p>
+<p class="note-small">Surplus excludes fixed cost; economic profit deducts it.</p>
 
 <h2 id="discrimination">7. Different prices, different customers</h2>
 <p class="sub">Identify the information used, the resale constraint, and the relevant counterfactual.</p>
@@ -418,7 +418,7 @@ svg .tk{font-size:11.5px}svg .axl{font-size:12px}.g-plot svg{overflow:visible}
 <tr><td>Second-degree</td><td>A menu induces self-selection.</td><td>Different usage plans or restricted/flexible tickets.</td></tr>
 <tr><td>Third-degree</td><td>Identify observable groups.</td><td>Student, senior, or other verified customer categories.</td></tr></tbody></table></div>
 <p>The class examples show <b>senior and student Rabbit cards</b>, and an admission sign charging <b>Thai visitors ฿10 and foreigners ฿50</b>. The cards illustrate observable categories; the sign shows a ฿40 gap and a fivefold price ratio.</p>
-<p class="note-small">Class examples, slide 15. Rabbit fare amounts are not shown. The photographed admission prices are historical; the price gap alone does not identify demand elasticity.</p>
+<p class="note-small">Rabbit fare amounts are not shown. The photographed admission prices are historical; the price gap alone does not identify demand elasticity.</p>
 <p>Resale can defeat segmentation: full-price buyers obtain discounted units through others. ID checks or nontransferable admission can help sustain separate prices. If resale forces a uniform price, the new optimum need not equal the former low price. Product differences also matter: a business-class fare gap alone does not isolate discrimination.</p>
 <div data-widget="groups" data-readout="optional"></div>
 <p>Separate pricing lets the seller respond to each group's demand instead of compromising on one common price. The optimal group choices equate each group's MR with common MC. The group with less elastic demand at its chosen point supports a larger markup.</p>
@@ -426,7 +426,7 @@ svg .tk{font-size:11.5px}svg .axl{font-size:12px}.g-plot svg{overflow:visible}
 <p>Under <b>perfect discrimination</b>, the seller can charge each unit's WTP without lowering prices on the other units. It expands until WTP meets MC, serving efficient output and capturing the gains. Consumer surplus can fall to zero even as DWL disappears; efficiency does not imply that every buyer benefits.</p>
 <details class="extra"><summary>Optional: group demand and surplus figures</summary>
 <p>Group A: P=100−2Q. Group B: P=60−2Q. Common MC=20. At uniform P=50, A buys 25 and B buys 5; CS=650 and PS=900. Separate prices of 60 and 40 give quantities 20 and 10; CS=500 and PS=1,000. Total output remains 30 while total surplus falls by 50.</p>
-<p>Under perfect discrimination in the earlier MRU model, Q=40, CS=0, PS=1,600, and profit=1,500 after FC=100. There is no common selling price; the last unit pays 20.</p>
+<p>Under perfect discrimination in the earlier numerical model, Q=40, CS=0, PS=1,600, and profit=1,500 after FC=100. There is no common selling price; the last unit pays 20.</p>
 </details>
 <p class="hint"><b>中文邏輯</b><span>先看怎麼分群、能不能轉賣，再看各群 MR。賣方多賺可能只是剩餘轉移；總量相同時，分配給誰也影響福利。</span></p>
 
@@ -436,12 +436,12 @@ svg .tk{font-size:11.5px}svg .axl{font-size:12px}.g-plot svg{overflow:visible}
 <p>Tying can increase system adoption while an above-MC consumable price reduces use per adopter. Both margins matter for welfare. Complementarity alone does not prove a tie; some restriction or practical dependency must connect purchases.</p>
 <p>A package can solve a pricing problem: one buyer values the first component highly, while another values the second highly. Separate high prices lose some useful sales. If their combined values are more similar, one package price can appeal to both buyers and increase consumption.</p>
 <div data-widget="bundle" data-readout="optional"></div>
-<details class="extra"><summary>Optional: MRU buyer values and numerical comparison</summary>
-<div class="tbl"><table><thead><tr><th>MRU buyer values</th><th>Word</th><th>Excel</th><th>Bundle</th></tr></thead><tbody><tr><td>Amanda</td><td>$100</td><td>$20</td><td>$120</td></tr><tr><td>Yvonne</td><td>$40</td><td>$90</td><td>$130</td></tr></tbody></table></div>
+<details class="extra"><summary>Optional: buyer values and numerical comparison</summary>
+<div class="tbl"><table><thead><tr><th>Buyer values</th><th>Word</th><th>Excel</th><th>Bundle</th></tr></thead><tbody><tr><td>Amanda</td><td>$100</td><td>$20</td><td>$120</td></tr><tr><td>Yvonne</td><td>$40</td><td>$90</td><td>$130</td></tr></tbody></table></div>
 <p>At zero MC, separate Word=$100 and Excel=$90 earn $190. A $120 bundle sells to both and earns $240, an increase of $50, or about 26.3%. CS rises from zero to $10; total surplus rises from 190 to 250 because additional valuable components are consumed at zero incremental cost.</p>
 </details>
 <p>Opposite component preferences make the buyers' bundle values more similar. Negative correlation helps but is not necessary; low incremental cost and sufficiently concentrated package values matter. With positive MC, unwanted components can consume real resources. Higher revenue alone does not establish higher economic profit or welfare.</p>
-<p class="note-small">MRU Word–Excel example. Assume additive values, one copy per buyer, and purchase when indifferent. The baseline MC is zero; figures exclude development costs.</p>
+<p class="note-small">Assume additive values, one copy per buyer, and purchase when indifferent. The baseline MC is zero; figures exclude development costs.</p>
 
 <h2 id="traps">9. Do not mix these up</h2>
 <div class="traps">
@@ -573,7 +573,7 @@ svg .tk{font-size:11.5px}svg .axl{font-size:12px}.g-plot svg{overflow:visible}
       }
     };
     if(drug){const slider=s.slider('q','Proposed output',10,160,1,q,v=>v+' million pills',v=>{q=v;draw();});s.button('Reveal profit-maximizing output',()=>{q=80;slider.set(q);draw();});}
-    else{s.seg('Pricing regime',[['uniform','Uniform monopoly'],['efficient','MC-price benchmark'],['perfect','Perfect discrimination']],regime,v=>{regime=v;draw();});const cost=s.slider('mc','Marginal cost',0,60,1,c,money,v=>{c=v;draw();}),fixed=s.slider('fc','Unavoidable fixed cost',0,1000,10,fc,money,v=>{fc=v;draw();});s.button('Reset MRU example',()=>{c=20;fc=100;regime='uniform';s.host.querySelectorAll('.seg button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.value==='uniform')));cost.set(c);fixed.set(fc);draw();});}
+    else{s.seg('Pricing regime',[['uniform','Uniform monopoly'],['efficient','MC-price benchmark'],['perfect','Perfect discrimination']],regime,v=>{regime=v;draw();});const cost=s.slider('mc','Marginal cost',0,60,1,c,money,v=>{c=v;draw();}),fixed=s.slider('fc','Unavoidable fixed cost',0,1000,10,fc,money,v=>{fc=v;draw();});s.button('Reset example',()=>{c=20;fc=100;regime='uniform';s.host.querySelectorAll('.seg button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.value==='uniform')));cost.set(c);fixed.set(fc);draw();});}
     draw();s.redrawOnResize(draw);
   };
   W_.elasticity=host=>{

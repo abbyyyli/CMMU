@@ -487,7 +487,7 @@ blockquote.say { margin: .6rem 0; padding: 12px 16px; background: var(--paper); 
 <div class="erg r">Relatedness</div>
 <div class="erg e">Existence</div>
 </div>
-<p class="note-small">The slide places self-esteem under both Relatedness and Growth.</p>
+<p class="note-small">ERG places self-esteem under both Relatedness and Growth.</p>
 <div class="tbl"><table>
 <thead><tr><th></th><th>Maslow</th><th>ERG</th></tr></thead>
 <tbody>
@@ -500,7 +500,7 @@ blockquote.say { margin: .6rem 0; padding: 12px 16px; background: var(--paper); 
 <h3 id="herzberg">Herzberg: removing dissatisfaction is not creating motivation</h3>
 <p>Hygiene factors <span class="zh">保健因子</span> and motivators <span class="zh">激勵因子</span> work on two different scales. Toggle the factors below.</p>
 <div data-mw="herzberg"></div>
-<p>The lecture links this to Maslow: hygiene needs form the foundation and must be met first. Motivators without that base may not work, and hygiene alone will not create high motivation.</p>
+<p>This links to Maslow: hygiene needs form the foundation and must be met first. Motivators without that base may not work, and hygiene alone will not create high motivation.</p>
 <!-- 3 -->
 <h2 id="xy">3. Theory X and Theory Y</h2>
 <p class="sub">These describe a manager's assumptions <span class="zh">假設</span> about workers, and those assumptions shape the management style.</p>
@@ -525,7 +525,7 @@ blockquote.say { margin: .6rem 0; padding: 12px 16px; background: var(--paper); 
 <div><b>Participation</b><p>Employees take part in goal decisions.</p></div>
 <div><b>Performance feedback</b><p>Am I meeting expectations?</p></div>
 </div>
-<p>Slide example of a SMART goal: <em>"Increase customer satisfaction rate by 20% at the end of 2024."</em> It is specific, measurable and time-bound.</p>
+<p>Example of a SMART goal: <em>"Increase customer satisfaction rate by 20% at the end of 2024."</em> It is specific, measurable and time-bound.</p>
 <h3 id="cascade">Cascading objectives</h3>
 <div class="cascade"><span>Organization</span><i>↓</i><span>Division</span><i>↓</i><span>Department</span><i>↓</i><span>Individual</span></div>
 <p>The point is alignment <span class="zh">對齊</span>: hitting an individual KPI should move the department, division and company goals.</p>
@@ -564,10 +564,10 @@ blockquote.say { margin: .6rem 0; padding: 12px 16px; background: var(--paper); 
 <div><b>Physiological</b><span class="ok">No gap</span><small>Pay above industry average</small></div>
 <div><b>Safety</b><span class="ok">No gap</span><small>Zero accidents for years</small></div>
 <div><b>Social</b><span class="gap">Gap</span><small>No chance to build relationships</small></div>
-<div><b>Self-esteem</b><span class="ok">No gap</span><small>Not explained on the slide</small></div>
-<div><b>Self-actualization</b><span class="gap">Gap</span><small>Reason not supplied on the slide</small></div>
+<div><b>Self-esteem</b><span class="ok">No gap</span><small>Not explained</small></div>
+<div><b>Self-actualization</b><span class="gap">Gap</span><small>Reason not given</small></div>
 </div>
-<p>Lecturer’s diagnosis: social and self-actualization gaps. The slide does not explain its esteem or self-actualization classifications.</p>
+<p>Class diagnosis: social and self-actualization gaps. The reasons for the esteem and self-actualization ratings are not given.</p>
 <!-- 7 -->
 <h2 id="lms">7. Lee Medical Supply through each lens</h2>
 <p class="sub">One company, several valid issues. Each framework asks a different question of the same facts.</p>
@@ -658,7 +658,7 @@ blockquote.say { margin: .6rem 0; padding: 12px 16px; background: var(--paper); 
       L.style.width = (d / hyg.length * 100) + '%'; R.style.width = (s / mot.length * 100) + '%';
       if (d && !s) note.textContent = 'Employees are dissatisfied. Fixing the hygiene factors brings them back to zero, not to motivated.';
       else if (!d && !s) note.textContent = 'No dissatisfaction, but no motivation either. Employees may not complain, yet they are not engaged.';
-      else if (d && s) note.textContent = 'Both problems at once: hygiene issues create dissatisfaction while motivators push the other way. The lecture says fix the hygiene foundation first.';
+      else if (d && s) note.textContent = 'Both problems at once: hygiene issues create dissatisfaction while motivators push the other way. Fix the hygiene foundation first.';
       else note.textContent = 'Hygiene is in place and motivators are present: this is where real motivation and satisfaction come from.';
     }
     draw();
@@ -841,46 +841,46 @@ blockquote.say { margin: .6rem 0; padding: 12px 16px; background: var(--paper); 
     { q: 'A supervisor gives an incentive after every five verified error-free orders.', a: 'fr', why: 'A fixed count of output.' },
     { q: 'Teams are evaluated after changing, unannounced periods.', a: 'vi', why: 'Time-based, and the timing varies.' },
     { q: 'A reward follows an unpredictable number of completed service interactions.', a: 'vr', why: 'Output-based, and the count varies.' },
-    { q: 'Employees receive a paycheck every Friday.', a: 'fi', why: 'Fixed time. This is the slide example for fixed interval.' },
-    { q: 'Factory workers are paid for each batch of 20 units they complete.', a: 'fr', why: 'Piece-rate pay is the slide example for fixed ratio.' },
-    { q: 'The manager runs surprise quality inspections.', a: 'vi', why: 'Unannounced inspection is the slide example for variable interval.' }
+    { q: 'Employees receive a paycheck every Friday.', a: 'fi', why: 'Fixed time. A classic fixed-interval example.' },
+    { q: 'Factory workers are paid for each batch of 20 units they complete.', a: 'fr', why: 'Piece-rate pay is a classic fixed-ratio example.' },
+    { q: 'The manager runs surprise quality inspections.', a: 'vi', why: 'Unannounced inspection is a classic variable-interval example.' }
   ], [['c', 'Continuous', 'Every time'], ['fi', 'Fixed interval', 'Set time'], ['vi', 'Variable interval', 'Changing time'], ['fr', 'Fixed ratio', 'Set output'], ['vr', 'Variable ratio', 'Changing output']], 'row5');
 
   const REC = {
     maslow: { n: 'Team 1 · Maslow',
       fw: 'Employees need chances to meet all five levels. Find which are missing instead of assuming money solves everything.',
-      ev: 'Pay and bonuses exist. Harsh control and high turnover are documented. The family atmosphere and training are gone. Lecturer: physiological met, esteem partly, safety, social and self-actualization short.',
+      ev: 'Pay and bonuses exist. Harsh control and high turnover are documented. The family atmosphere and training are gone. Class recap: physiological met, esteem partly, safety, social and self-actualization short.',
       gap: 'Strong financial output, but weak security, belonging and growth. The source of insecurity is not measured yet.',
       acts: [['Safety: investigate fears of arbitrary discipline; clarify fair review and grievance steps', 'Predictable rules reduce threat and allow initiative', 'Listening sessions; fairness items in surveys; voluntary turnover'],
         ['Social: cross-division problem-solving teams and shared customer goals; limit zero-sum contests', 'Belonging without dropping output standards', 'Cross-team projects; collaboration survey'],
         ['Growth: restore training and career planning; invite product-improvement ideas', 'Rebuilds the growth path removed in the turnaround', 'Training uptake; internal moves; ideas implemented'],
         ['Esteem: recognize teamwork, customer problem-solving and innovation, not only revenue', 'Widens recognition beyond quotas', 'Perceived fairness; retention of qualified staff']],
       risk: 'Training and team time cost money. Run budgeted pilots and keep clear accountability.',
-      say: 'Maslow suggests we should examine which needs the workplace allows employees to fulfill. The lecturer\'s LMS diagnosis identifies gaps in safety, social relationships and self-actualization. I would first find out why employees feel insecure, restore cross-functional teamwork, and introduce structured development opportunities. I would keep clear performance standards and measure high-performer retention, employees\' perceived support and innovation output.' },
+      say: 'Maslow suggests we should examine which needs the workplace allows employees to fulfill. The class diagnosis identifies gaps in safety, social relationships and self-actualization. I would first find out why employees feel insecure, restore cross-functional teamwork, and introduce structured development opportunities. I would keep clear performance standards and measure high-performer retention, employees\' perceived support and innovation output.' },
     goals: { n: 'Team 2 · Goal setting',
       fw: 'Effective goals need specificity, a time period, participation and feedback. Hitting a narrow metric may not serve the wider objective.',
-      ev: 'Profit centers, MBO, appraisals and sales and profit targets exist. Staff report too little feedback. Lecturer: staff do not know the overall profit goal. Customer satisfaction and innovation fell.',
+      ev: 'Profit centers, MBO, appraisals and sales and profit targets exist. Staff report too little feedback. Class recap: staff do not know the overall profit goal. Customer satisfaction and innovation fell.',
       gap: 'Specific financial goals, but weak shared understanding and feedback, and metrics not aligned with wider strategy.',
       acts: [['Publish the CEO\'s three priorities in plain language; cascade clear, time-bound team goals', 'Makes success visible beyond profit', 'Staff can explain the goals unaided'],
         ['Involve employees in goal setting and customer-improvement decisions', 'Builds buy-in and surfaces operational knowledge', 'Participation records; ideas adopted'],
         ['Regular two-way performance feedback, not only scores', 'Closes the documented feedback gap', 'Feedback frequency and quality'],
         ['Balanced measures: profit and cost plus customer, innovation and high-performer retention', 'Limits "what gets measured gets done"', 'Complaints, new products, turnover; watch for gaming']],
       risk: 'Do not claim time periods are missing; the case does not say. Too many KPIs create admin cost and gaming.',
-      say: 'LMS already has measurable sales and profit targets, so I would not simply add more quotas. The handout shows a clear lack of performance feedback, and the lecturer says employees do not understand the overall goal. I would communicate a small set of shared objectives, let employees contribute to how they will be achieved, and provide regular two-way feedback. Success should include customer results, new-product development and high-performer retention, not only short-term profit.' },
+      say: 'LMS already has measurable sales and profit targets, so I would not simply add more quotas. The handout shows a clear lack of performance feedback, and employees do not understand the overall goal. I would communicate a small set of shared objectives, let employees contribute to how they will be achieved, and provide regular two-way feedback. Success should include customer results, new-product development and high-performer retention, not only short-term profit.' },
     xy: { n: 'Team 3 · Theory X / Y',
       fw: 'Theory X relies on control and external consequences; Theory Y on responsibility, ideas and self-direction. The point is fit between style, people and task.',
-      ev: 'Written orders, little discussion, intolerance of mistakes. Staffing and pay authority were decentralized. Lecturer: the X style meets deadlines, but high-flyer Y workers leave.',
+      ev: 'Written orders, little discussion, intolerance of mistakes. Staffing and pay authority were decentralized. Class recap: the X style meets deadlines, but high-flyer Y workers leave.',
       gap: 'The climate underuses the participation and ownership LMS needs for innovation and customer problem-solving.',
       acts: [['Keep accountability but give bounded autonomy to experienced staff', 'Responsibility with reliable execution', 'Quality and timeliness; autonomy and retention surveys'],
         ['Regular employee and customer problem-solving forums with real follow-through', 'Gives a channel for Voice instead of Exit or silence', 'Ideas submitted, decided, implemented'],
         ['Coach managers to replace one-way orders and automatic punishment with discussion and feedback', 'Reduces fear while keeping standards', 'Upward feedback; complaints'],
         ['Let cross-functional teams own small innovation projects', 'Points self-directed effort at the CEO\'s goals', 'Ideas tested; customer outcomes']],
       risk: 'Not everything can be delegated in medical supplies (safety, compliance). Not all turnover comes from management style; interview leavers.',
-      say: 'The professor describes Apichart as using a Theory X style with both X- and Y-oriented employees. His control has improved financial discipline, but high-performing employees continue to leave and the company needs innovation. I would keep clear performance expectations while giving experienced employees more ownership, feedback and input into customer and product decisions. We should measure retention and quality as well as deadlines.' },
+      say: 'Apichart uses a Theory X style with both X- and Y-oriented employees. His control has improved financial discipline, but high-performing employees continue to leave and the company needs innovation. I would keep clear performance expectations while giving experienced employees more ownership, feedback and input into customer and product decisions. We should measure retention and quality as well as deadlines.' },
     herz: { n: 'Team 4 · Herzberg',
       fw: 'Hygiene factors reduce dissatisfaction; motivators create motivation. Fixing only one side is not enough.',
       ev: 'Unsupportive management, strained relationships, high competition, too little feedback; training and career development ended. Bonuses exist and some authority was decentralized.',
-      gap: 'Possible mix of supervision and relationship hygiene problems with lost growth motivators. Not diagnosed on the slide; built from the case.',
+      gap: 'Possible mix of supervision and relationship hygiene problems with lost growth motivators. Our diagnosis, built from the case facts.',
       acts: [['Hygiene: audit supervisor respect, communication, competition rules and reward fairness', 'Targets dissatisfaction drivers other than pay level', 'Climate and fairness surveys; voluntary turnover'],
         ['Hygiene: clear, respectful review and corrective procedures', 'Removes uncertainty', 'Perceived fairness; appeals resolved'],
         ['Motivators: restore development, training and skill-based advancement', 'Rebuilds growth paths', 'Training access; promotions; retention'],
@@ -934,7 +934,7 @@ blockquote.say { margin: .6rem 0; padding: 12px 16px; background: var(--paper); 
         const p = PREF[x], o = PREF[pairs[k][x === pairs[k][0] ? 1 : 0]];
         return '<div><b>' + x + ' · ' + p.n + '</b><p>' + p.d + '</p><dl><dt>Strength</dt><dd>' + p.s + '</dd><dt>If overused</dt><dd>' + p.r + '</dd><dt>Adjustment</dt><dd>' + p.c + '</dd><dt>Working with ' + o.n + ' colleagues</dt><dd>' + o.w + '</dd></dl></div>';
       }).join('');
-      note.textContent = 'Preferences, not abilities. Use the type to adapt, not to label. Weaknesses come from the lecture; adjustments and working tips extend the lecture definitions.';
+      note.textContent = 'Preferences, not abilities. Use the type to adapt, not to label. Weaknesses follow the class definitions. Adjustments and working tips are added suggestions.';
     }
     body.querySelectorAll('.seg').forEach(s => s.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { cur[+s.dataset.k] = b.dataset.v; draw(); })));
     draw();
