@@ -1,0 +1,695 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Fiscal Policy · Economics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column with a sticky chapter rail; colors follow system appearance. */
+:root {
+  color-scheme: light;
+  --bg: var(--tone-fdf9f9); --panel: var(--tone-f8eef0); --paper: var(--tone-ffffff); --tint: var(--tone-fae9ed); --line: var(--tone-efdde2);
+  --fg: var(--tone-2f282b); --muted: var(--tone-7e6f74); --accent: var(--tone-c06c84); --accent-ink: var(--tone-9c4862);
+  --demand: var(--tone-3f5675); --supply: var(--tone-c06c84); --ext: var(--tone-6e3f55); --world: var(--tone-8a7a5c); --policy: var(--tone-3f7f7a);
+  --cs: var(--tone-a7cdb6); --ps: var(--tone-b2c4e3); --dwl: var(--tone-d9674f); --rev: var(--tone-e5c171); --rev2: var(--tone-f1dca8); --time: var(--tone-ddb3cb); --ts: var(--tone-bfdcc9);
+  --serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--bg); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.75; }
+a { color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(var(--header-rgb), .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding-inline: 16px; }
+.top-in { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; gap: 14px; min-height: 56px; flex-wrap: wrap; padding-block: 8px; }
+.brand { font-family: var(--serif); font-weight: 700; font-size: 1.02rem; white-space: nowrap; }
+.brand small { font-family: var(--sans); font-weight: 500; color: var(--muted); font-size: .76rem; margin-left: 6px; letter-spacing: .06em; }
+.sessions { display: flex; gap: 4px; margin-left: auto; }
+.crumbs { font-size: .86rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.crumbs a { color: var(--muted); text-decoration: none; } .crumbs a:hover { color: var(--accent-ink); } .crumbs span { color: var(--line); } .crumbs b { font-family: var(--serif); }
+.sessions a.pill { text-decoration: none; transition: border-color .15s, color .15s; }
+.sessions a.pill:hover, .sessions a.pill:focus-visible { border-color: var(--accent); color: var(--accent-ink); background: var(--tint); }
+.sessions .pill { font: 500 .82rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--muted); padding: 4px 12px; border-radius: 999px; }
+.sessions .pill[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--tone-ffffff); }
+.sessions .pill.off { opacity: .5; cursor: not-allowed; }
+.toc-btn { display: none; font: 500 .85rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--fg); border-radius: 8px; padding: 5px 12px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: 16px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 52px; }
+.rail { position: sticky; top: 76px; align-self: start; max-height: calc(100vh - 92px); overflow: auto; padding-block: 34px 40px; font-size: .86rem; line-height: 1.5; }
+.rail .lbl { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.rail ol { list-style: none; margin: 0; padding: 0; }
+.rail li a { display: block; padding: 4px 10px; color: var(--muted); text-decoration: none; border-radius: 6px; }
+.rail li a:hover { color: var(--fg); background: var(--tint); }
+.rail li.h3 a { padding-left: 22px; font-size: .8rem; }
+.rail li a.on { color: var(--accent-ink); background: var(--tint); font-weight: 500; }
+
+main { min-width: 0; padding-block: 30px 120px; }
+.doc { max-width: 780px; }
+.hero { padding-block: 8px 26px; border-bottom: 1px solid var(--line); }
+.kick { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 6px; font-weight: 500; }
+.hero h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.25; margin: 0 0 12px; text-wrap: balance; }
+.lead { margin: 0; font-size: 1.04rem; max-width: 62ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; font-size: .78rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.doc h2 { font-family: var(--serif); font-size: 1.55rem; line-height: 1.35; margin: 3.4rem 0 .3rem; text-wrap: balance; }
+.doc h3 { font-size: 1.1rem; line-height: 1.45; margin: 2.2rem 0 .5rem; color: var(--accent-ink); text-wrap: balance; }
+.sub { margin: 0 0 1.2rem; color: var(--muted); max-width: 66ch; }
+.doc p, .doc li { max-width: none; }
+.doc ul, .doc ol { padding-left: 1.25em; }
+.doc li { margin: .25rem 0; }
+.zh { display: inline-block; font-size: .78em; line-height: 1.3; color: var(--accent-ink); background: var(--tint); padding: 0 6px; border-radius: 4px; margin-left: 2px; vertical-align: 1px; font-weight: 500; }
+.hint { font-size: .9rem; color: var(--muted); display: flex; gap: 10px; align-items: baseline; }
+.hint b { flex: none; font-size: .72rem; color: var(--tone-ffffff); background: var(--accent); padding: 0 7px; border-radius: 4px; font-weight: 500; }
+.key { background: var(--tint); padding: 12px 16px; border-radius: 8px; font-weight: 500; }
+.note-small { font-size: .8rem; color: var(--muted); }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 1rem 0; }
+.pair > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.pair b { color: var(--accent-ink); }
+.pair p { margin: 4px 0 0; font-size: .92rem; }
+
+.matrix { display: grid; grid-template-columns: minmax(90px, .7fr) repeat(2, minmax(0, 1fr)); gap: 6px; margin: 1rem 0 1.2rem; font-size: .9rem; max-width: 620px; }
+.matrix .mh { font-weight: 700; font-size: .8rem; color: var(--muted); align-self: end; padding: 0 4px 2px; }
+.matrix .mh.side { align-self: center; }
+.matrix .cell { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-weight: 500; }
+.matrix .cell.hi { background: var(--tint); border-color: var(--accent); }
+.matrix small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; margin-top: 2px; line-height: 1.45; }
+
+.map { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, 1fr); gap: 10px; align-items: center; margin: 1rem 0; }
+.mcol { display: flex; flex-direction: column; gap: 8px; }
+.mbox { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .84rem; line-height: 1.5; display: flex; flex-direction: column; gap: 2px; }
+.mbox b { font-size: .9rem; } .mbox span { color: var(--muted); } .mbox em { font-style: normal; color: var(--accent-ink); font-size: .78rem; font-weight: 500; }
+.mbox.good { border-color: var(--cs); } .mbox.ask { background: var(--tint); border-color: var(--accent); }
+.marrow { color: var(--accent); font-weight: 700; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1rem 0; font-size: .86rem; }
+.flow span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; line-height: 1.45; }
+.flow i { font-style: normal; color: var(--accent); font-weight: 700; }
+.formula { font-family: var(--mono); font-size: .9rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; line-height: 1.9; overflow-x: auto; }
+.steps { counter-reset: s; list-style: none; padding-left: 0 !important; }
+.steps li { counter-increment: s; display: flex; gap: 10px; }
+.steps li::before { content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--tint); color: var(--accent-ink); font: 700 .75rem/22px var(--sans); text-align: center; margin-top: 3px; }
+.assign { margin: 1.6rem 0; border: 1px dashed var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--paper); }
+.assign p { margin: 6px 0 0; font-size: .92rem; }
+
+.tbl { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.doc table { border-collapse: collapse; width: 100%; font-size: .88rem; line-height: 1.55; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.doc th { background: var(--panel); font-weight: 700; }
+.doc tr:last-child td { border-bottom: 0; }
+.drill .ans { filter: blur(5px); cursor: pointer; user-select: none; transition: filter .2s; }
+.drill .ans.shown { filter: none; user-select: auto; }
+
+.traps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 1rem; }
+.traps > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: .88rem; line-height: 1.55; }
+.traps s { color: var(--muted); text-decoration-color: var(--dwl); }
+.traps p { margin: 6px 0 0; font-weight: 500; }
+
+.qa-tools { margin: .4rem 0 .8rem; }
+.qa-tools button { font: 500 .82rem var(--sans); border: 1px solid var(--accent); background: var(--paper); color: var(--accent-ink); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.qa { display: flex; flex-direction: column; gap: 6px; }
+.qa details { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.qa summary { cursor: pointer; padding: 10px 14px; font-weight: 500; font-size: .93rem; list-style: none; display: flex; gap: 10px; }
+.qa summary::before { content: "Q"; color: var(--accent); font-weight: 700; }
+.qa details[open] summary { border-bottom: 1px dashed var(--line); }
+.qa details p { margin: 0; padding: 10px 14px 12px 36px; font-size: .9rem; }
+
+/* graphs */
+.graph { max-width: 900px; margin: 1.8rem 0 2.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 14px; }
+.g-head h4 { font-family: var(--serif); font-size: 1.12rem; margin: 2px 0 2px; line-height: 1.45; }
+.g-head p { margin: 0 0 10px; color: var(--muted); font-size: .86rem; }
+.g-kicker { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); }
+.g-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.g-plot svg { width: 100%; height: auto; display: block; }
+.g-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.g-ctrl { display: flex; flex-direction: column; gap: 10px; }
+.sl label { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); line-height: 1.3; }
+.sl output { font-family: var(--mono); color: var(--fg); font-size: .8rem; }
+.sl input { width: 100%; accent-color: var(--accent); margin: 4px 0 0; }
+.g-btn { align-self: flex-start; font: 500 .8rem var(--sans); border: 1px solid var(--accent); color: var(--accent-ink); background: transparent; border-radius: 6px; padding: 4px 11px; cursor: pointer; }
+.g-btn:hover { background: var(--tint); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; align-self: flex-start; }
+.seg button { font: 500 .8rem var(--sans); border: 0; background: transparent; color: var(--muted); padding: 5px 12px; cursor: pointer; }
+.seg button[aria-checked="true"] { background: var(--accent); color: var(--paper); }
+.chk { display: flex; gap: 8px; align-items: center; font-size: .8rem; color: var(--muted); }
+.chk input { accent-color: var(--accent); }
+.g-stats { margin: 0; border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 3px; }
+.st { display: flex; justify-content: space-between; gap: 10px; font-size: .8rem; line-height: 1.45; }
+.st dt { color: var(--muted); display: flex; align-items: center; gap: 7px; }
+.st dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st.big dd { font-weight: 500; color: var(--accent-ink); font-size: .92rem; }
+.g-note { margin: 12px 0 0; padding: 9px 12px; background: var(--tint); border-radius: 6px; font-size: .85rem; line-height: 1.6; }
+
+.sw { width: 11px; height: 11px; border-radius: 2px; display: inline-block; flex: none; }
+.sw.none { background: transparent; }
+.sw.a-cs { background: var(--cs); } .sw.a-ps { background: var(--ps); } .sw.a-ps2 { background: var(--ps); outline: 1px solid var(--demand); }
+.sw.a-dwl { background: repeating-linear-gradient(45deg, var(--dwl) 0 2px, transparent 2px 4px); outline: 1px solid var(--dwl); }
+.sw.a-rev { background: var(--rev); } .sw.a-rev2 { background: var(--rev2); } .sw.a-time { background: var(--time); } .sw.a-ts { background: var(--ts); }
+.sw.ln { height: 3px; border-radius: 2px; width: 16px; }
+
+svg .ax { stroke: var(--muted); stroke-width: 1.2; }
+svg .axl { fill: var(--muted); font: 500 11px var(--sans); }
+svg .tk { fill: var(--muted); font: 500 10.5px var(--mono); }
+svg .gd { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+svg .cv { stroke-width: 2.6; fill: none; stroke-linecap: round; }
+svg .cv.dash { stroke-dasharray: 7 5; stroke-width: 2; }
+svg .cvl { font: 700 11.5px var(--sans); }
+svg .c-d { stroke: var(--demand); fill: var(--demand); } svg .c-s { stroke: var(--supply); fill: var(--supply); }
+svg .c-x { stroke: var(--ext); fill: var(--ext); } svg .c-w { stroke: var(--world); fill: var(--world); } svg .c-t { stroke: var(--policy); fill: var(--policy); }
+svg text.cvl { stroke: none; }
+svg .pt { fill: var(--paper); stroke: var(--fg); stroke-width: 2; }
+svg .ptl { fill: var(--fg); font: 700 11px var(--sans); }
+svg .atag { fill: var(--fg); font: 700 11px var(--sans); opacity: .8; }
+svg .a-cs { fill: var(--cs); fill-opacity: .6; } svg .a-ps { fill: var(--ps); fill-opacity: .6; }
+svg .a-ps2 { fill: var(--ps); fill-opacity: .95; } svg .a-ts { fill: var(--ts); fill-opacity: .6; }
+svg .a-dwl { fill: url(#dwlHatch); stroke: var(--dwl); stroke-width: 1.2; }
+svg .a-rev { fill: var(--rev); fill-opacity: .75; } svg .a-rev2 { fill: var(--rev2); fill-opacity: .8; } svg .a-time { fill: var(--time); fill-opacity: .65; }
+
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .a-prof { fill: var(--cs); fill-opacity: .75; } svg .a-loss { fill: var(--dwl); fill-opacity: .35; }
+.sw.a-prof { background: var(--cs); } .sw.a-loss { background: var(--dwl); opacity: .5; }
+.twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tw-t { margin: 0 0 2px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+.g-ctrl .g-btn + .g-btn { margin-top: -4px; }
+.graph.wide .g-body { grid-template-columns: minmax(0, 1fr); }
+.graph.wide .g-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 700px) { .twin, .graph.wide .g-side { grid-template-columns: minmax(0, 1fr); } }
+svg polyline.cv { fill: none !important; }
+
+.graph { background: var(--paper); }
+.g-note { background: var(--tint); }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rail { display: none; position: fixed; inset: 64px 0 0 0; max-height: none; background: var(--bg); z-index: 15; padding: 20px 16px 60px; }
+  .rail.open { display: block; }
+  .toc-btn { display: inline-block; }
+  .g-body { grid-template-columns: minmax(0, 1fr); }
+  .map { grid-template-columns: minmax(0, 1fr); }
+  .marrow { transform: rotate(90deg); justify-self: center; }
+}
+@media (max-width: 560px) { .pair, .traps { grid-template-columns: minmax(0, 1fr); } }
+.spectrum { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; margin: 1rem 0 .2rem; font-weight: 700; font-size: .9rem; }
+.spectrum .bar { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--tone-d9674f), var(--tone-e5c171), var(--tone-a7cdb6)); }
+.spec-l { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); margin-bottom: 1rem; }
+.no, .yes { font-size: .74rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+.no { background: var(--tone-fce3dd); color: var(--tone-a8432f); } .yes { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); }
+table.oil { font-variant-numeric: tabular-nums; }
+table.oil th, table.oil td { text-align: right; padding: 6px 8px; white-space: nowrap; }
+table.oil th:first-child, table.oil td:first-child { text-align: left; font-weight: 700; }
+table.oil td.hi { background: var(--tint); color: var(--accent-ink); font-weight: 700; }
+
+.g-assume{margin:4px 2px 0;font-size:.74rem;line-height:1.5;color:var(--muted)}
+</style>
+<style id="system-theme">
+/* System appearance only changes colors. Print retains the light palette. */
+:root {
+  --header-rgb: 253, 249, 249;
+  --tone-2f282b: #2f282b;
+  --tone-2f6b4f: #2f6b4f;
+  --tone-3f5675: #3f5675;
+  --tone-3f7f7a: #3f7f7a;
+  --tone-6e3f55: #6e3f55;
+  --tone-7e6f74: #7e6f74;
+  --tone-8a7a5c: #8a7a5c;
+  --tone-9c4862: #9c4862;
+  --tone-a7cdb6: #a7cdb6;
+  --tone-a8432f: #a8432f;
+  --tone-b2c4e3: #b2c4e3;
+  --tone-bfdcc9: #bfdcc9;
+  --tone-c06c84: #c06c84;
+  --tone-d9674f: #d9674f;
+  --tone-ddb3cb: #ddb3cb;
+  --tone-e3f2e9: #e3f2e9;
+  --tone-e5c171: #e5c171;
+  --tone-efdde2: #efdde2;
+  --tone-f1dca8: #f1dca8;
+  --tone-f8eef0: #f8eef0;
+  --tone-fae9ed: #fae9ed;
+  --tone-fce3dd: #fce3dd;
+  --tone-fdf9f9: #fdf9f9;
+  --tone-ffffff: #ffffff;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --header-rgb: 29, 24, 26;
+    --tone-2f282b: #EEE4E6;
+    --tone-2f6b4f: #A0D2B2;
+    --tone-3f5675: #93AECB;
+    --tone-3f7f7a: #8CC4BE;
+    --tone-6e3f55: #C9A3D6;
+    --tone-7e6f74: #BEACB2;
+    --tone-8a7a5c: #C9B68C;
+    --tone-9c4862: #E6B3BE;
+    --tone-a7cdb6: #6E8C6B;
+    --tone-a8432f: #F0A48D;
+    --tone-b2c4e3: #667C96;
+    --tone-bfdcc9: #5F7A5C;
+    --tone-c06c84: #D79AA7;
+    --tone-d9674f: #E08A6F;
+    --tone-ddb3cb: #8C6680;
+    --tone-e3f2e9: #23372D;
+    --tone-e5c171: #C9A250;
+    --tone-efdde2: #55424A;
+    --tone-f1dca8: #8F7A4A;
+    --tone-f8eef0: #2B2226;
+    --tone-fae9ed: #35272D;
+    --tone-fce3dd: #412B28;
+    --tone-fdf9f9: #1D181A;
+    --tone-ffffff: #241E21;
+  }
+}
+</style>
+
+<style>
+body{margin:0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1rem 0}
+.three>div,.method{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.three b,.method>b{color:var(--accent-ink)}.three p,.method p{margin:4px 0 0;font-size:.92rem}
+.method{margin:12px 0}.endnote{margin-top:32px}
+.plot-legend{display:flex;flex-wrap:wrap;gap:7px 16px;margin:4px 0 14px;font-size:.78rem;color:var(--muted)}
+.plot-legend span{display:inline-flex;gap:6px;align-items:center}
+svg .tk{font-size:11.5px}svg .axl{font-size:12px}.g-plot svg{overflow:visible}
+.seg{display:flex;flex-wrap:wrap;gap:2px;max-width:100%}.seg button{flex:1 1 auto;white-space:normal}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+.best-row{background:var(--tint);font-weight:700;color:var(--accent-ink)}
+.g-ctrl [hidden]{display:none!important}.sl label{gap:12px}.sl label span{min-width:0}
+.sl output{flex-shrink:0}.g-note:empty{display:none}.doc p,.doc li{overflow-wrap:break-word}
+@media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}.graph{padding:14px 12px}.st dd{white-space:normal;text-align:right;max-width:60%}.top-in{gap:8px 12px}}
+@media(max-width:420px){.top-in{align-items:center}.sessions{margin-left:0}.crumbs{flex:1 1 100%;font-size:.8rem}.toc-btn{order:2;margin-left:auto}.sessions{order:1}.rail{inset:108px 0 0}.graph.wide .g-side{gap:14px}.doc h2{font-size:1.4rem}}
+@media print{.top,.rail,.g-ctrl,.qa-tools{display:none}.wrap{display:block}.qa details p{display:block}.graph{break-inside:avoid}body{background:#fff}.doc{max-width:none}}
+</style>
+
+<style>
+.extra,.graph-guide,.number-readout{background:var(--paper);border:1px solid var(--line);border-radius:9px;margin:1rem 0;padding:0 14px}
+.extra>summary,.graph-guide>summary,.number-readout>summary{cursor:pointer;padding:11px 0;color:var(--accent-ink);font-size:.87rem;font-weight:500}
+.extra[open]>summary,.graph-guide[open]>summary,.number-readout[open]>summary{border-bottom:1px dashed var(--line)}
+.extra>p,.graph-guide>p{font-size:.9rem}.graph-guide .steps{font-size:.91rem;line-height:1.65}.graph-guide .steps li{margin:12px 0}
+.g-reading{min-width:0}.g-reading .g-note{margin:0}.number-readout{margin:12px 0 0;padding:0 10px}.number-readout .g-stats{border-top:0;padding-bottom:10px}
+</style>
+<style>
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:1rem 0}
+.four>div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.four b{color:var(--accent-ink)}.four p{margin:4px 0 0;font-size:.9rem;line-height:1.55}
+@media (max-width:980px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.four{grid-template-columns:minmax(0,1fr)}}
+.ring-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:14px 0 4px}
+.ring-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;font:inherit;font-size:.86rem;line-height:1.45;color:var(--fg);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer}
+.ring-card:hover{border-color:var(--accent)}
+.ring-card.done{background:var(--tint);border-color:var(--accent)}
+.ring-card.off-reg{border-style:dashed}.ring-card.off-reg .rc-t{text-decoration:line-through;color:var(--muted)}
+.rc-amt{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;color:var(--muted)}
+.rc-tag{font-size:.74rem;font-weight:700;letter-spacing:.04em;color:var(--accent-ink)}.rc-tag:empty{display:none}
+.sort-tools{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;margin-top:6px}.sort-tools .g-btn+.g-btn{margin-top:0}
+.g-btn:disabled{opacity:.45;cursor:default}
+.ladder{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.rung{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper)}
+.rung-1{margin-left:14px}.rung-2{margin-left:28px;background:var(--tint)}.rung-3{margin-left:42px;background:var(--tint);border-color:var(--accent)}
+.rung-n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--paper);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.rung-b p{margin:0}.rung-q{font-size:.85rem;color:var(--muted)}.rung-a{font-family:var(--serif);font-weight:700;font-size:1.06rem;margin:2px 0 4px!important}.rung-ex{font-size:.92rem;line-height:1.6}
+@media (max-width:560px){.rung-1{margin-left:6px}.rung-2{margin-left:12px}.rung-3{margin-left:18px}}
+.timeline{list-style:none;margin:12px 0 12px 8px;padding:0 0 0 18px!important;border-left:2px solid var(--line)}
+.timeline li{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:6px 0;margin:0}
+.timeline li::before{content:"";position:absolute;left:-25px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.timeline li.what-if::before{background:var(--paper);border:2px dashed var(--accent);width:8px;height:8px}
+.timeline li.what-if>span{color:var(--muted);font-style:italic}
+.timeline b{font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--accent-ink);font-weight:500}
+</style><style>svg .a-faded{opacity:.28}.map .mbox{min-width:0}</style><style>.is-ok{border-color:var(--accent);background:var(--tint);opacity:1;font-weight:700}.is-no{text-decoration:line-through;opacity:.7}</style></head><body>
+
+<header class="top"><div class="top-in">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Study Notes</a><span>/</span><a href="economics.html">Economics</a><span>/</span><b>Session 12</b></nav>
+<button class="toc-btn" type="button" id="tocBtn" aria-expanded="false" aria-controls="rail">Contents</button>
+<nav aria-label="Sessions 9–12" class="sessions"><a class="pill" href="economics-s9.html">S9</a><a class="pill" href="economics-s10.html">S10</a><a class="pill" href="economics-s11.html">S11</a><span aria-current="page" class="pill">S12</span></nav>
+</div></header>
+<div class="wrap"><aside class="rail" id="rail"><p class="lbl">Contents</p><ol id="toc"></ol></aside>
+<main><article class="doc"><div class="hero"><p class="kick">MGMG515 · Session 12</p><h1>Fiscal Policy</h1><p class="lead">In a recession the government hires an unemployed construction worker to build a road. She takes her pay out to dinner, the restaurant hires another waiter, and the waiter spends his wages too. One baht of public spending can turn into more than a baht of GDP. Yet in Argentina in 2001, more government spending made GDP fall. This chapter explains both: when spending, taxes and borrowing can lift an economy, and when they backfire.</p></div>
+
+<h2 id="map">Chapter map</h2>
+<div class="map">
+<div class="mcol"><div class="mbox ask"><b>What it is</b><span>Taxes, spending and borrowing to smooth the cycle. It only helps when resources sit idle.</span></div></div>
+<div class="marrow">→</div>
+<div class="mcol">
+<div class="mbox"><b>Best case and limits</b><span>Spending pushes AD back after a fall in demand. It must be timely, targeted, temporary and big enough.</span></div>
+<div class="mbox"><b>Offsets and dangers</b><span>Central banks, investors and savers can cancel it. Real shocks and debt make it risky.</span></div>
+</div>
+<div class="marrow">→</div>
+<div class="mcol"><div class="mbox good"><b>The Keynesians</b><span>The school that favors active policy, and where it falls short.</span></div></div>
+</div>
+<p>The graphs use the same growth-rate AD-AS model as Sessions 10 and 11. Fiscal policy changes spending by households, firms and the government, so it moves <b>AD</b> through velocity, <b>v</b>. Monetary policy moves AD through the money supply, <b>M</b>.</p>
+
+<h2 id="what">1. What fiscal policy is</h2>
+<p class="sub">Spending only adds to GDP when there are idle workers and machines to put to work.</p>
+<p><b>Fiscal policy</b><span class="zh">財政政策</span> is the government's policy on taxes, spending and borrowing, used to even out booms and busts. When the 2009 recession hit, the US government cut taxes and raised spending. That is <b>expansionary fiscal policy</b>. The other half is <b>contractionary fiscal policy</b>: raising taxes or cutting spending so the government saves during a boom.</p>
+<div class="tbl"><table><thead><tr><th></th><th>Full employment</th><th>Recession</th></tr></thead><tbody>
+<tr><td>Workers and machines</td><td>Busy</td><td>Idle</td></tr>
+<tr><td>The government builds a road</td><td>It must pull workers and capital from other jobs.</td><td>It can hire idle construction workers.</td></tr>
+<tr><td>Effect on GDP in the short run</td><td>None. Government spending <b>crowds out</b> private spending.</td><td>Probably up, maybe by more than the money spent.</td></tr>
+</tbody></table></div>
+<p>The extra rounds of spending set off by the first one are the <b>fiscal multiplier</b><span class="zh">財政乘數</span>. The hired worker spends part of her pay, the restaurant hires, the waiter spends, and so on. A common textbook rule: if people spend half of each extra baht, 100 billion baht of new spending becomes 100 + 50 + 25 + ... = 200 billion baht. Real multipliers are smaller, for reasons in section 5.</p>
+<div data-widget="fmult" data-readout="optional" data-assume="Each round, people spend the chosen share of the new income they receive. Crowding out cuts the first round. Textbook illustration, not a measured multiplier."></div>
+<p class="note-small">The 1 ÷ (1 − share spent) rule is a textbook illustration. Real estimates depend on idle resources and on the offsets in section 5, and can even be negative.</p>
+<p class="hint"><b>中文邏輯</b><span>充分就業時，政府蓋路只是把人搶過來，GDP 不變。衰退時資源閒著，政府花錢雇人，錢一輪一輪被花掉，GDP 可能增加得比政府花的還多。景氣好時政府應該反過來存錢。</span></p>
+
+<h2 id="bestcase">2. The best case: spending against a fall in demand</h2>
+<p class="sub">The best case has lots of idle resources and a government that is good at finding and using them.</p>
+<p>The economy grows at 3%. Consumers become fearful and cut back, so <b>AD shifts left</b> and growth turns negative. In the long run fear fades and the economy returns to its potential, but as Keynes said, "In the long run, we're all dead." So the government steps in: it raises spending, or cuts taxes to raise private consumption. If it acts promptly, more spending raises velocity and shifts <b>AD back to the right</b>. Because of the multiplier, the rise in government spending does not have to be as large as the fall in consumption.</p>
+<div data-widget="fbest" data-readout="optional" data-assume="A and B borrow the Session 11 numbers to make the graph readable. Where the economy lands after a stimulus that is too small or too big is illustrative."></div>
+<div class="tbl"><table><thead><tr><th></th><th>Monetary policy (Session 11)</th><th>Fiscal policy</th></tr></thead><tbody>
+<tr><td>Part of M + v it moves</td><td>M, the money supply</td><td>v, through C, I, G and NX</td></tr>
+<tr><td>Who acts</td><td>The central bank</td><td>The government and parliament</td></tr>
+</tbody></table></div>
+<p class="hint"><b>中文邏輯</b><span>消費者害怕 → AD 左移 → 衰退。政府加支出或減稅 → AD 右移回去。有乘數，所以政府不用補足消費掉的全部。貨幣政策動 M，財政政策動 v。</span></p>
+
+<h2 id="limits">3. The limits: timely, targeted, temporary</h2>
+<p class="sub">Shifting a line on a graph is easy. Shifting real resources in a multi-trillion dollar economy is not.</p>
+<p>An ideal stimulus is <b>timely, targeted and temporary</b><span class="zh">及時、精準、暫時</span>: it quickly hires unemployed workers on projects that finish as the economy recovers. Hiring the unemployed matters because their opportunity cost is low. Hiring someone who would have had a job anyway costs society much more.</p>
+<h3 id="lags">Timing: the lags</h3>
+<div class="flow"><span>Recognition: spot the recession</span><i>→</i><span>Legislative: parliament and government approve</span><i>→</i><span>Implementation: contracts, permits, environmental review</span><i>→</i><span>Effectiveness: wages paid and spent over time</span></div>
+<p>New spending can take years to go from idea to reality. Few projects are truly "shovel-ready." By the time the money works through the economy, the situation may have changed.</p>
+<p><b>Automatic stabilizers</b><span class="zh">自動穩定機制</span> skip most of the lags because they need no new law. In a downturn, income, capital gains and profits fall, so tax payments fall. Unemployment insurance and welfare rise on their own. The money reaches people who need it most and are most likely to spend it quickly. Most economists favor them.</p>
+<h3 id="targeting">Targeting and size</h3>
+<p>In the Great Recession many construction workers lost jobs, but so did retail workers, and the government has few ways to hire waiters and store clerks. Even a roofer from home building may not fit road work. So a new project may hire people away from other jobs instead.</p>
+<div class="four">
+<div><b>~$18 trillion</b><p>US GDP, 2015</p></div>
+<div><b>65%</b><p>of the federal budget is fixed: pensions, health care, defense, interest</p></div>
+<div><b>&lt;20%</b><p>is truly discretionary</p></div>
+<div><b>~2% of GDP</b><p>the 2009 stimulus at its peak, about $900 billion over 3 to 4 years</p></div>
+</div>
+<p>So it may be hard to spend enough to offset a big fall in demand. Most studies still find the 2009 stimulus probably raised GDP and cut unemployment. A very deep, long recession is in a way the ideal case, because timing and targeting matter less.</p>
+<h3 id="wallet">Thailand's 10,000-baht handout</h3>
+<p>The government's flagship stimulus promised 10,000 baht per person through a digital wallet. The first phase, in late September 2024, went to welfare card holders and people with disabilities. The second, in January 2025, went to about 4 million people aged 60 and over. About 185 billion baht was paid in those two phases. In May 2025 the later phases were dropped, and over 150 billion baht was moved to a new stimulus plan. Read with the three Ts: it took years from election promise to payment, and critics argued that a flat handout to most adults is poorly targeted. Paying welfare card holders first was the most targeted part.</p>
+<p class="note-small">Reading the handout through the three Ts is our interpretation of news reports.</p>
+<div data-widget="threet"></div>
+<p class="hint"><b>中文邏輯</b><span>理想刺激要及時、精準、暫時。現實中：發現衰退、立法、發包環評、錢慢慢流入，時間很長；很難剛好雇到失業的人；預算大多固定，能動用的不多。自動穩定機制不用立法，所以最快。</span></p>
+
+<h2 id="dangers">4. The dangers: real shocks and too much debt</h2>
+<p class="sub">Most economists agree fiscal policy helps against a fall in demand. There is less agreement about supply shocks, and even less about debt.</p>
+<div class="tbl"><table><thead><tr><th></th><th>AD shock</th><th>Real shock</th></tr></thead><tbody>
+<tr><td>What fell</td><td>Spending. The economy is below its potential.</td><td>The potential growth rate itself.</td></tr>
+<tr><td>Idle resources</td><td>Many</td><td>Few</td></tr>
+<tr><td>More spending mostly gives</td><td>Growth back toward potential</td><td>Higher inflation</td></tr>
+</tbody></table></div>
+<p>This is the same trap as the real shock dilemma for monetary policy in Session 11: money cannot fix a flooded factory, whether it comes from the central bank or the budget.</p>
+<h3 id="debt">Spending in good times too</h3>
+<p>In theory fiscal policy is <b>national consumption smoothing</b>: borrow in bad times, pay off the bill in good times. In practice politicians spend in bad times because they have to, and in good times because they can. Debt keeps growing, more of the budget goes to interest, and the government has no ammunition left just when the next recession comes.</p>
+<ol class="timeline">
+<li><b>Late 1990s</b><span>Argentina's government spends and borrows more and more. Investors and citizens grow nervous about repayment.</span></li>
+<li><b>1999–2001</b><span>A financial crisis hits. The government tries to spend its way out, and people read that as a bad sign.</span></li>
+<li><b>Result</b><span>Consumption and investment fall by more than government spending rises: over 100% crowding out. Real GDP falls.</span></li>
+<li><b>2002</b><span>Debt reaches 150% of GDP and the government defaults, the largest government default in history.</span></li>
+</ol>
+<p>Debt is most dangerous when a government's credibility is low, its debt is high, and it has borrowed from other countries in their currency. Thailand, Indonesia, Mexico and Greece have gone through similar episodes.</p>
+<h3 id="thaidebt">Thailand's debt room in 2026</h3>
+<p>Thailand caps public debt at 70% of GDP, a limit raised from 60% in September 2021 to pay for COVID-19 measures. At the end of fiscal 2026 public debt was 13.36 trillion baht, or 68.32% of GDP, and it is projected to pass 69% by the end of fiscal 2027. With so little room under the ceiling, a large new stimulus in the next downturn would be hard to fund.</p>
+<p class="note-small">Thailand's 1997 crisis was mostly private and financial-sector debt owed in foreign currency, which differs from Argentina's government debt.</p>
+<p class="hint"><b>中文邏輯</b><span>供給衝擊時潛在成長本身下降，多花錢大多變成通膨。好時候也赤字，債務越來越大，利息吃掉預算，下次衰退沒子彈。信用低又負債高時，政府越花錢，大家越害怕，像阿根廷一樣出現超過 100% 的排擠。</span></p>
+
+<h2 id="offsets">5. Who can cancel the stimulus</h2>
+<p class="sub">A stimulus is not mechanical. Its effect depends on how the central bank, firms and households respond.</p>
+<div class="tbl"><table><thead><tr><th>Who responds</th><th>How they offset the stimulus</th><th>Name</th></tr></thead><tbody>
+<tr><td>Central bank</td><td>More spending shifts AD out and raises inflation. A central bank that targets stable prices may tighten and shift AD back in.</td><td><b>Monetary offset</b><span class="zh">貨幣抵銷</span></td></tr>
+<tr><td>Firms</td><td>Government borrowing raises interest rates in the loanable funds market, so firms invest less. G rises, I falls.</td><td><b>Crowding out</b><span class="zh">排擠效果</span></td></tr>
+<tr><td>Households</td><td>People save a tax cut because they expect higher taxes later. AD never shifts out.</td><td><b>Ricardian equivalence</b><span class="zh">李嘉圖等價</span></td></tr>
+</tbody></table></div>
+<p>Ricardian equivalence is named after the 19th-century economist David Ricardo. Most economists think it is unrealistic to assume everyone counts future tax bills. Some people are very future-oriented and most think a little about the future, so it describes some people, not most. To the extent it holds, tax cuts are weaker than spending.</p>
+<p class="key">The same stimulus can work well at one time and badly at another, depending on what people expect. Good policy needs the models and a feel for the actual situation: it is both science and art.</p>
+<div data-widget="offsets"></div>
+<p class="hint"><b>中文邏輯</b><span>央行怕通膨而緊縮（貨幣抵銷）；政府借錢推高利率，企業少投資（排擠）；家庭把減稅存起來等著以後繳稅（李嘉圖等價，只有部分人會這樣）。</span></p>
+
+<h2 id="keynesians">6. The Keynesians</h2>
+<p class="sub">If you disagree on what causes recessions, you will disagree on the cure. The Keynesians put aggregate demand at the center.</p>
+<p>John Maynard Keynes published the <i>General Theory of Employment, Interest and Money</i> in 1936. Its key idea is <b>aggregate demand</b>: the flow of spending, C + I + G + NX, that keeps people at work. Real business cycle theory (Session 10) puts supply at the center instead, and the monetarists (Session 11) put money there.</p>
+<div class="flow"><span>AD falls</span><i>→</i><span>Nominal wages are sticky: contracts, minimum wage laws, morale</span><i>→</i><span>Firms lay workers off</span><i>→</i><span>Less income and spending</span><i>→</i><span>AD falls further</span></div>
+<p>The Great Depression is the key example: banks failed, the money supply fell by about a third, and the stock market crashed. Tax revenue also falls in a slump, so government spending tends to fall too unless the government borrows. Laid-off workers can lose skills and contacts, so a long slump may hurt supply as well.</p>
+<p>The Keynesian remedy is activist policy: central banks keep money and credit easy, and governments run deficits to fund public works and put people to work, even when tax revenue is down.</p>
+<div class="tbl"><table><thead><tr><th>Criticism</th><th>What it means</th></tr></thead><tbody>
+<tr><td>Why did AD fall?</td><td>The theory often does not explain the cause.</td></tr>
+<tr><td>Deeper problems</td><td>Weak demand may be a symptom of slow productivity or a troubled sector. Boosting AD may not fix that.</td></tr>
+<tr><td>Monetary policy may be enough</td><td>If it is, Keynesianism turns into monetarism.</td></tr>
+<tr><td>Timing and targeting</td><td>Will the government spend fast enough and hire the unemployed? See section 3.</td></tr>
+<tr><td>Stagflation</td><td>The theory predicts high unemployment or high inflation, not both. The late 1970s had both, and many economists turned away from it.</td></tr>
+<tr><td>Public choice</td><td>Governments run deficits in slumps but rarely surpluses in booms, so debt piles up. See section 4.</td></tr>
+</tbody></table></div>
+<p class="hint"><b>中文邏輯</b><span>凱因斯學派：衰退來自總需求不足。工資有黏性，需求下降就裁員，裁員又讓需求更低。解方是寬鬆貨幣加上舉債做公共建設。批評：沒解釋需求為何下降、可能掩蓋深層問題、貨幣政策也許就夠、1970 年代停滯性通膨、政府只會赤字。</span></p>
+
+<h2 id="compare">7. Fiscal and monetary policy side by side</h2>
+<div class="tbl"><table><thead><tr><th></th><th>Monetary policy</th><th>Fiscal policy</th></tr></thead><tbody>
+<tr><td>Tools</td><td>Money supply, interest rates, QE, repos, lender of last resort</td><td>Government spending, taxes, borrowing</td></tr>
+<tr><td>Lag</td><td>About 6 to 18 months</td><td>New spending can take years</td></tr>
+<tr><td>Fastest version</td><td>Communication</td><td>Automatic stabilizers</td></tr>
+<tr><td>Against a real shock</td><td>Fight inflation or growth, not both</td><td>Mostly adds inflation</td></tr>
+<tr><td>Can be cancelled by</td><td>Banks that will not lend, people holding cash</td><td>Central bank, higher interest rates, savers</td></tr>
+<tr><td>Danger of overuse</td><td>Inflation (1970s), bubbles (2000s)</td><td>Debt and default (Argentina)</td></tr>
+<tr><td>School that favors it</td><td>Monetarists: a steady money rule</td><td>Keynesians: active spending</td></tr>
+</tbody></table></div>
+<p class="note-small">This comparison is our summary of Sessions 11 and 12, not a table from the course.</p>
+
+<h2 id="traps">8. Do not mix these up</h2>
+<div class="traps">
+<div><s>Government spending always raises GDP.</s><p>Only when resources are idle. At full employment it crowds out private spending.</p></div>
+<div><s>The fiscal multiplier is a fixed number like 2.</s><p>It depends on idle resources and on offsets, and it can even be negative, as in Argentina.</p></div>
+<div><s>Any big infrastructure project is a good stimulus.</s><p>It must be timely, targeted and temporary. Many projects take years and do not hire the unemployed.</p></div>
+<div><s>Automatic stabilizers need a new law in each recession.</s><p>They work on their own: taxes fall and benefits rise without new legislation.</p></div>
+<div><s>More spending can fix an oil shock.</s><p>Potential growth fell. More spending mostly adds inflation.</p></div>
+<div><s>Governments repay their debts in good times, as the theory says.</s><p>They usually spend in good times too, so debt grows.</p></div>
+<div><s>Crowding out only means the government uses up workers.</s><p>It also works through interest rates: government borrowing raises rates and cuts private investment.</p></div>
+<div><s>Keynesians only care about fiscal policy.</s><p>They favor active monetary and fiscal policy together.</p></div>
+</div>
+
+<h2 id="coldcall">9. Cold call practice</h2>
+<div class="qa-tools"><button id="qaAll" type="button">Show all answers</button></div>
+<div class="qa">
+<details><summary>What is fiscal policy?</summary><p>The government's policy on taxes, spending and borrowing, used to smooth booms and busts. For example, the US cut taxes and raised spending in the 2009 recession.</p></details>
+<details><summary>What is contractionary fiscal policy?</summary><p>Raising taxes or cutting spending so the government saves during a boom.</p></details>
+<details><summary>Why doesn't new spending raise GDP at full employment?</summary><p>All resources are in use, so a new road pulls workers and capital from other jobs. Government spending crowds out private spending.</p></details>
+<details><summary>What is the fiscal multiplier?</summary><p>The extra spending set off by a first rise in government spending. Hired construction workers eat out, restaurants hire waiters, and the waiters spend too.</p></details>
+<details><summary>What is the best case for fiscal policy?</summary><p>A fall in demand with many idle resources, and a government that targets them well. Fearful consumers cut spending, and G shifts AD back.</p></details>
+<details><summary>Through which part of M + v does fiscal policy work?</summary><p>Through v. More government spending raises velocity. Monetary policy works through M.</p></details>
+<details><summary>What makes an ideal stimulus?</summary><p>Timely, targeted and temporary: it quickly hires the unemployed on projects that end as the economy recovers.</p></details>
+<details><summary>Name the lags of fiscal policy.</summary><p>Recognition, legislative, implementation and effectiveness. Planning, permits and environmental review can add years.</p></details>
+<details><summary>What are automatic stabilizers?</summary><p>Taxes and transfers that change on their own with the economy. Tax payments fall and unemployment insurance rises in a downturn, with no new law.</p></details>
+<details><summary>Why was the 2009 stimulus not that large?</summary><p>About $900 billion over 3 to 4 years was only about 2% of GDP at its peak, and less than 20% of the budget is truly discretionary.</p></details>
+<details><summary>Why is fiscal policy weak against a real shock?</summary><p>Potential growth itself has fallen, so more spending mostly adds inflation. For example, after an oil shock.</p></details>
+<details><summary>What happened in Argentina?</summary><p>A distrusted, indebted government spent more in a crisis, and people cut spending by even more. Debt reached 150% of GDP and it defaulted in 2002.</p></details>
+<details><summary>What is monetary offset?</summary><p>The central bank tightens in response to a fiscal expansion, because the expansion raises inflation.</p></details>
+<details><summary>What is Ricardian equivalence?</summary><p>People save a tax cut because they expect higher taxes later, so AD does not rise. It fits some people, not most.</p></details>
+<details><summary>What is the key idea of Keynesian economics?</summary><p>Recessions come mainly from falls in aggregate demand, and sticky nominal wages turn them into layoffs. The Great Depression is the key example.</p></details>
+<details><summary>What is stagflation, and why did it hurt Keynesian theory?</summary><p>High inflation and high unemployment together. Keynesian theory predicted one or the other, but the late 1970s had both.</p></details>
+<details><summary>How close is Thailand to its debt ceiling?</summary><p>Public debt was 68.32% of GDP at the end of fiscal 2026, against a 70% ceiling, leaving little room for a big new stimulus.</p></details>
+</div>
+
+<h2 id="templates">10. Answer templates</h2>
+<div class="method"><b>Define and give an example</b><p>"[Term] is [definition]. For example, [case with a number]."</p></div>
+<div class="method"><b>Will spending help here?</b><p>"The economy is [in a recession with idle resources / at full employment], so new spending will [put people back to work / crowd out private spending]. The shock is [an AD shock / a real shock], so more spending mostly [restores growth / adds inflation]."</p></div>
+<div class="method"><b>Judge a stimulus</b><p>"Is it timely? [lags]. Is it targeted? [who gets the money or jobs]. Is it temporary? [does it end with the recovery]. Is it big enough? [size against GDP]. An automatic stabilizer such as [ ] would work faster."</p></div>
+<div class="method"><b>Will it be offset?</b><p>"Inflation is [above / below] target, so the central bank [may / may not] tighten. Government borrowing [will / will not] push up rates and crowd out investment. If people expect higher taxes, they may save [part of] the tax cut."</p></div>
+<div class="method"><b>Debt danger</b><p>"With debt at [ ]% of GDP and [high / low] credibility, more borrowing [has room / leaves no ammunition]. If people lose trust, they may cut spending by more than the government adds, as in Argentina."</p></div>
+<p class="note-small endnote">Sources: Marginal Revolution University, Principles of Macroeconomics (Fiscal Policy; Business Cycle Theories: The Keynesians); The Nation and The Diplomat on Thailand's digital wallet (2025); The Nation on Thailand's public debt (September and November 2026, PDMO figures); IMF Selected Issues Paper on Thailand's debt ceiling (2025).</p>
+<p class="note-small">Continue from <a href="economics-s11.html">Session 11: Monetary Policy</a>, or return to <a href="economics.html">Economics sessions</a>.</p>
+</article></main></div>
+
+
+<script>/* Reusable economics widgets. Shared Plot and controls are embedded for offline use. */
+(() => {
+  'use strict';
+  const NS='http://www.w3.org/2000/svg'; let uid=0;
+  const money=n=>{const value=Math.round(Math.abs(n)*100)/100;return (n<0?'−$':'$')+value.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(value)?0:2,maximumFractionDigits:2});};
+  const num=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+  const colors={d:'var(--demand)',mr:'var(--ext)',mc:'var(--supply)',atc:'var(--world)',cs:'var(--cs)',ps:'var(--ps)'};
+  function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(parent)parent.append(e);return e;}
+  function Plot(svg,qMax,pMax,pMin=0,qMin=0){
+    const W=Math.max(280,svg.getBoundingClientRect().width||500),H=340,L=48,R=18,T=28,B=51;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.replaceChildren();
+    const sx=q=>L+(q-qMin)/(qMax-qMin)*(W-L-R),sy=p=>H-B-(p-pMin)/(pMax-pMin)*(H-T-B);
+    const defs=el('defs',{},svg),clip=el('clipPath',{id:'plot-clip-'+(++uid)},defs);
+    el('rect',{x:L,y:T,width:W-L-R,height:H-T-B},clip);
+    const grid=el('g',{},svg),area=el('g',{'clip-path':'url(#'+clip.id+')'},svg),lines=el('g',{'clip-path':'url(#'+clip.id+')'},svg),top=el('g',{},svg);
+    const text=(x,y,s,attrs={})=>{const t=el('text',{x,y,class:'tk',...attrs},top);t.textContent=s;return t;};
+    return {sx,sy,W,H,
+      axes(xl,yl){el('line',{x1:L,y1:T,x2:L,y2:H-B,class:'ax'},grid);el('line',{x1:L,y1:H-B,x2:W-R,y2:H-B,class:'ax'},grid);text(L,T-12,yl,{class:'axl'});text((L+W-R)/2,H-8,xl,{'text-anchor':'middle',class:'axl'});},
+      xticks(values,fmt=num){values.forEach(q=>text(sx(q),H-B+19,fmt(q),{'text-anchor':'middle'}));},
+      yticks(values,fmt=num){values.forEach(p=>{el('line',{x1:L,y1:sy(p),x2:W-R,y2:sy(p),class:'grid'},grid);text(L-7,sy(p)+4,fmt(p),{'text-anchor':'end'});});},
+      path(points,color,dash=false){el('polyline',{points:points.map(([q,p])=>sx(q)+','+sy(p)).join(' '),fill:'none',stroke:color,'stroke-width':2.5,'stroke-dasharray':dash?'6 5':'none'},lines);},
+      line(a,b,color){this.path([[qMin,a+b*qMin],[qMax,a+b*qMax]],color);},
+      hline(p,color,dash=false){this.path([[qMin,p],[qMax,p]],color,dash);},
+      poly(points,cls){el('polygon',{points:points.map(([q,p])=>sx(q)+','+sy(p)).join(' '),class:cls},area);},
+      rect(q0,q1,p0,p1,cls){this.poly([[q0,p0],[q1,p0],[q1,p1],[q0,p1]],cls);},
+      guide(q,p){el('line',{x1:sx(q),y1:sy(p),x2:sx(q),y2:sy(pMin),class:'gd'},lines);el('line',{x1:L,y1:sy(p),x2:sx(q),y2:sy(p),class:'gd'},lines);},
+      point(q,p,color){el('circle',{cx:sx(q),cy:sy(p),r:4,fill:color,stroke:'var(--paper)','stroke-width':1.3},lines);},
+      tag(q,p,s,anchor='middle',dy=-7){return text(sx(q),sy(p)+dy,s,{'text-anchor':anchor});},
+      bar(q,value,color){el('rect',{x:sx(q-.28),y:sy(value),width:sx(q+.28)-sx(q-.28),height:Math.max(0,sy(0)-sy(value)),fill:color},area);text(sx(q),sy(value)-8,num(value),{'text-anchor':'middle'});}
+    };
+  }
+  function shell(host,title,sub,legend,twinTitles){
+    host.classList.add('graph','wide');const id='econ-'+(++uid);
+    host.innerHTML='<div class="g-head"><span class="g-kicker">Interactive graph</span><h4></h4><p></p></div><div class="plot-legend"></div><div class="g-body"><div class="g-plot"></div><div class="g-side"><div class="g-ctrl"></div><dl class="g-stats" aria-live="off"></dl></div></div><p class="g-note" aria-live="polite"></p>';
+    host.querySelector('h4').textContent=title;host.querySelector('.g-head p').textContent=sub;
+    const leg=host.querySelector('.plot-legend');legend.forEach(([s,c])=>{const item=document.createElement('span'),sw=document.createElement('i');sw.style.background=c;sw.className='sw ln';item.append(sw,document.createTextNode(s));leg.append(item);});
+    if(host.dataset.readout==='optional'){
+      const side=host.querySelector('.g-side'),stats=host.querySelector('.g-stats'),note=host.querySelector('.g-note');
+      const reading=document.createElement('div'),details=document.createElement('details'),summary=document.createElement('summary');
+      reading.className='g-reading';details.className='number-readout';summary.textContent='View numerical readout';details.append(summary,stats);reading.append(note,details);side.append(reading);
+    }
+    const plot=host.querySelector('.g-plot'),svgs=[];
+    if(twinTitles){plot.classList.add('twin');twinTitles.forEach(name=>{const div=document.createElement('div'),t=document.createElement('p');t.className='tw-t';t.textContent=name;div.append(t);const svg=el('svg',{role:'img','aria-label':title+': '+name},div);plot.append(div);svgs.push(svg);});}
+    else svgs.push(el('svg',{role:'img','aria-label':title},plot));
+    const ctrl=host.querySelector('.g-ctrl');
+    return {svgs,host,
+      slider(key,label,min,max,step,value,format,on){const row=document.createElement('div');row.className='sl';const lab=document.createElement('label'),span=document.createElement('span'),output=document.createElement('output'),input=document.createElement('input');input.type='range';input.setAttribute('aria-label',label);Object.assign(input,{id:id+'-'+key,min,max,step,value});lab.htmlFor=input.id;span.textContent=label;lab.append(span,output);output.htmlFor=input.id;row.append(lab,input);ctrl.append(row);const sync=()=>output.textContent=format(+input.value);input.addEventListener('input',()=>{sync();on(+input.value);});sync();return {set(v){input.value=v;sync();},input};},
+      button(label,on){const b=document.createElement('button');b.type='button';b.className='g-btn';b.textContent=label;b.addEventListener('click',on);ctrl.append(b);return b;},
+      seg(label,options,value,on){const group=document.createElement('div');group.className='seg';group.setAttribute('role','group');group.setAttribute('aria-label',label);options.forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.value=v;b.setAttribute('aria-pressed',String(v===value));b.addEventListener('click',()=>{[...group.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));on(v);});group.append(b);});ctrl.append(group);},
+      show(rows,note){const stats=host.querySelector('.g-stats');stats.replaceChildren();rows.forEach(([key,value,big=false])=>{const row=document.createElement('div');row.className='st'+(big?' big':'');row.dataset.stat=key;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=value;row.append(dt,dd);stats.append(row);});host.querySelector('.g-note').textContent=note;},
+      redrawOnResize(draw){let last='';const obs=new ResizeObserver(()=>{const widths=svgs.map(svg=>Math.round(svg.getBoundingClientRect().width)).join('|');if(widths!==last){last=widths;draw();}});obs.observe(plot);svgs.forEach(svg=>obs.observe(svg.parentElement));}
+    };
+  }
+  const W_={};
+  const kb=n=>'฿'+num(n)+'k';
+  const baht=n=>(n<0?'−฿':'฿')+Math.round(Math.abs(n)).toLocaleString('en-US');
+  const pct=n=>Math.round(n*100)+'%';
+  const signed=n=>(n<0?'−':'')+num(Math.abs(n));
+  const tr=en=>en;const L=en=>[en,''];const zhOn=()=>false;
+  
+  const T=p=>tr(p[0],p[1]);
+  const pc1=n=>(Math.abs(n)<0.05?'0.0':(n<0?'−':'')+Math.abs(n).toFixed(1))+'%';
+  const times=n=>n>=100?Math.round(n).toLocaleString('en-US')+'×':n>=10?n.toFixed(0)+'×':n.toFixed(1)+'×';
+  function live(s,draw){draw();s.redrawOnResize(draw);}
+  function niceStep(span,count){const raw=span/count,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return (m<=1?1:m<=2?2:m<=5?5:10)*p;}
+  function make(tag,cls,text,parent){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;if(parent)parent.append(n);return n;}
+
+
+
+  const sp=v=>(v>0?'+':v<0?'−':'')+num(Math.abs(v))+'%';
+  const pc=v=>(v<0?'−':'')+num(Math.abs(Math.round(v*10)/10))+'%';
+  const lab=(P,q,p,s,anchor='start',dx=5,dy=-6)=>{const t=P.tag(q,p,s,anchor,dy);t.setAttribute('dx',dx);t.setAttribute('class','cvl');t.style.fill='var(--fg)';return t;};
+
+  /* 1. Fiscal multiplier: rounds of spending, with leaks and crowding out. */
+  W_.fmult=host=>{
+    const s=shell(host,tr('How 100 billion baht of new spending ripples out'),tr('Set how much of each extra baht people spend, and how much private spending gets crowded out. Predict the total first.'),[[tr('Total spending after each round'),'var(--cs)'],[tr('Where the total ends up'),colors.d],[tr('First round, the government spending itself'),'var(--muted)']]);
+    let mpc=50,crowd=0,idle=true;
+    const draw=()=>{
+      const c=mpc/100,G=100,first=idle?G*(1-crowd/100):0;
+      const rounds=[];let d=first,tot=0;for(let i=0;i<8;i++){tot+=d;rounds.push(tot);d*=c;}
+      const total=first/(1-c);
+      const step=niceStep(Math.max(200,total*1.2),4),top=Math.ceil(Math.max(200,total*1.2)/step)*step,ticks=[];for(let t=0;t<=top+1e-9;t+=step)ticks.push(t);
+      const P=Plot(s.svgs[0],8.6,top,0,0.4);P.axes(tr('Round of spending'),tr('Total new spending (billion baht)'));
+      P.xticks([1,2,3,4,5,6,7,8],v=>String(v));P.yticks(ticks,v=>num(v));
+      rounds.forEach((v,i)=>{P.rect(i+1-.3,i+1+.3,0,v,'a-cs');});
+      P.hline(G,'var(--muted)',true);P.tag(8.5,G,tr('Government spends')+' 100','end',-6);
+      if(total>0.5){P.hline(total,colors.d,true);P.tag(0.55,total,tr('Ends at')+' '+num(Math.round(total)),'start',-6);}
+      s.show([[tr('Share of each extra baht people spend'),mpc+'%'],[tr('Private spending crowded out'),idle?crowd+'%':'100%'],[tr('Multiplier'),(total/G).toFixed(2)+'×',true],[tr('Total new spending (billion baht)'),num(Math.round(total)),true]],
+        !idle?tr('At full employment there are no idle workers. Every worker the government hires is pulled from another job, so total spending does not rise.')
+        :crowd>0?tr('Crowding out cuts the first round, because higher interest rates or a nervous public reduce private spending. Every later round shrinks with it.')
+        :tr('Hired workers spend part of their pay, the people they pay spend part of theirs, and so on. The more of each baht people spend, the bigger the total.'));
+    };
+    s.seg(tr('Economy'),[['rec',tr('Recession: idle workers')],['full',tr('Full employment')]],'rec',v=>{idle=v==='rec';draw();});
+    const a=s.slider('mpc',tr('Share of each extra baht people spend'),0,80,10,mpc,v=>v+'%',x=>{mpc=x;draw();});
+    const b=s.slider('cr',tr('Private spending crowded out'),0,100,10,crowd,v=>v+'%',x=>{crowd=x;draw();});
+    const set=(x,y)=>{mpc=x;crowd=y;a.set(x);b.set(y);draw();};
+    s.button(tr('Textbook: spend half, no crowding out'),()=>set(50,0));
+    s.button(tr('Higher rates crowd out 40%'),()=>set(50,40));
+    s.button(tr('People save almost everything'),()=>set(10,0));
+    live(s,draw);
+  };
+
+  /* 2. Fiscal best case on the AD-AS graph. */
+  W_.fbest=host=>{
+    const s=shell(host,tr('Government spending against a fall in demand'),tr('Fear hits first. Then choose how big the stimulus is and step through.'),[[tr('AD'),colors.d],[tr('SRAS, E(π) = 7%'),'var(--policy)'],[tr('LRAS'),colors.mc],[tr('Earlier curve'),'var(--muted)']]);
+    const X0=-3,X1=8,Y0=2,Y1=12,LR=3,E=7,k=.25;
+    const R={small:{S:7,label:tr('Too small')},right:{S:10,label:tr('Just right')},big:{S:12,label:tr('Too big')}};
+    let size='right',st=0;
+    const onS=S=>{const g=(S-E+k*LR)/(1+k);return [g,S-g];};
+    const draw=()=>{
+      const P=Plot(s.svgs[0],X1,Y1,Y0,X0);P.axes(tr('Real GDP growth (%)'),tr('Inflation (%)'));
+      P.xticks([-2,0,2,4,6,8],v=>v+'%');P.yticks([2,4,6,8,10,12],v=>v+'%');
+      const ad=(S,col,dash,t)=>{P.path([[X0,S-X0],[X1,S-X1]],col,dash);const x=Math.min(X1-1.3,S-Y0-1.3);lab(P,x,S-x,t);};
+      P.path([[LR,Y0],[LR,Y1]],colors.mc);lab(P,LR,Y1-.5,'LRAS');
+      P.path([[X0,E+k*(X0-LR)],[X1,E+k*(X1-LR)]],'var(--policy)');lab(P,X1-.3,E+k*(X1-.3-LR),'SRAS, E(π) = 7%','end',-6,-8);
+      const A=[3,7],B=[-1,6],r=R[size];
+      const pt=(p,n,on)=>{P.point(p[0],p[1],on?'var(--fg)':'var(--muted)');lab(P,p[0],p[1],n,'start',8,on?-6:12);};
+      let cur=A,stage=tr('Start: A'),note=tr('Growth 3%, inflation 7%, spending grows 10%. Predict: when consumers turn fearful, which curve moves?');
+      if(st===0){ad(10,colors.d,false,'AD (10%)');pt(A,'A',true);}
+      else if(st===1){ad(10,'var(--muted)',true,'AD (10%)');ad(5,colors.d,false,'AD (5%)');pt(A,'A',false);P.guide(B[0],B[1]);pt(B,'B',true);cur=B;stage=tr('Fear hits: B');note=tr('Consumers cut spending, so AD shifts in. Growth falls to −1%. Idle workers and machines are now available. Predict: how big should the stimulus be?');}
+      else{
+        ad(5,'var(--muted)',true,'AD (5%)');pt(A,'A',false);pt(B,'B',false);
+        const C=onS(r.S);ad(r.S,colors.d,false,'AD ('+r.S+'%)');P.guide(C[0],C[1]);pt(C,size==='right'?'A':'C',true);cur=C;
+        stage=r.label;
+        note=size==='right'?tr('Higher G raises spending growth back to 10%. AD returns and so does A. Thanks to the multiplier, G did not need to rise as much as C fell.')
+          :size==='small'?tr('The stimulus helps but does not close the gap. Growth stays below 3% until fear fades. With only a small share of the budget truly discretionary, this is a real risk.')
+          :tr('Too much stimulus pushes AD past where it started. Growth runs above 3% for a while, then expectations catch up and only inflation is higher.');
+      }
+      s.show([[tr('Stage'),stage],[tr('Real growth'),pc(cur[0]),true],[tr('Inflation'),pc(cur[1]),true],[tr('Stimulus size'),st>=2?r.label:'?']],note);
+      next.disabled=st>=2;
+    };
+    s.seg(tr('Stimulus size'),[['small',tr('Too small')],['right',tr('Just right')],['big',tr('Too big')]],size,v=>{size=v;draw();});
+    const next=s.button(tr('Next step'),()=>{st++;draw();});
+    s.button(tr('Start over'),()=>{st=0;draw();});
+    live(s,draw);
+  };
+
+  /* 3 and 4. Quick classification quizzes. */
+  function quiz(host,kicker,title,sub,O,Q,nextLabel){
+    host.classList.add('graph','wide');
+    const head=make('div','g-head',null,host);make('span','g-kicker',kicker,head);make('h4',null,title,head);make('p',null,sub,head);
+    const count=make('p','rung-q',null,host),box=make('p','key',null,host);
+    const opts=make('div','g-ctrl sort-tools',null,host);
+    const verdict=make('p','rung-a',null,host),fb=make('p','g-note',null,host);
+    const nav=make('div','g-ctrl sort-tools',null,host);
+    const next=make('button','g-btn',nextLabel,nav);next.type='button';
+    const again=make('button','g-btn',tr('Start over'),nav);again.type='button';
+    let i=0,pick=null,score=0;
+    const render=()=>{
+      const [q,ans,ex]=Q[i];
+      count.textContent=(i+1)+' / '+Q.length+' · '+tr('score')+' '+score;
+      box.textContent=q;opts.replaceChildren();
+      O.forEach((p,k)=>{const b=make('button','g-btn',p,opts);b.type='button';
+        if(pick!==null){b.disabled=true;if(k===ans)b.classList.add('is-ok');else if(k===pick)b.classList.add('is-no');}
+        b.addEventListener('click',()=>{if(pick!==null)return;pick=k;if(k===ans)score++;render();});});
+      if(pick===null){verdict.textContent='';fb.textContent='';}
+      else{verdict.textContent=pick===ans?tr('Right.'):tr('Not quite.');fb.textContent=ex;}
+      next.disabled=pick===null||i>=Q.length-1;
+    };
+    next.addEventListener('click',()=>{if(i<Q.length-1){i++;pick=null;render();}});
+    again.addEventListener('click',()=>{i=0;pick=null;score=0;render();});
+    render();
+  }
+  W_.threet=host=>quiz(host,tr('Check yourself'),tr('Which T does it fail?'),tr('Each stimulus breaks one rule of a good stimulus. Find it.'),
+    [tr('Timely'),tr('Targeted'),tr('Temporary')],[
+    [tr('A new rail line needs land purchases and three years of environmental review before work starts.'),0,tr('It fails timely. By the time money flows, the recession may be over.')],
+    [tr('A road project hires workers away from other construction firms, while laid-off shop staff stay unemployed.'),1,tr('It fails targeted. Hiring people who already had jobs costs society much more than hiring the unemployed.')],
+    [tr('A spending program set up in a recession keeps growing for ten years after the recovery.'),2,tr('It fails temporary. Spending that continues in good times adds to debt and competes with private spending.')],
+    [tr('Parliament spends eight months debating a stimulus bill.'),0,tr('It fails timely. This is the legislative lag.')],
+    [tr('A flat cash handout goes to almost every adult, including people whose income never fell.'),1,tr('It fails targeted. Much of the money goes to people who did not lose income and may save it.')],
+    [tr('A one-year stimulus is renewed every year, even in booms.'),2,tr('It fails temporary. This is the public choice problem: spending in good times because you can.')]
+  ],tr('Next case'));
+  W_.offsets=host=>quiz(host,tr('Check yourself'),tr('Who cancels the stimulus?'),tr('Match each response to the offset it creates.'),
+    [tr('Monetary offset'),tr('Crowding out'),tr('Ricardian equivalence')],[
+    [tr('Inflation is above target, so the central bank raises rates after the government boosts spending.'),0,tr('The central bank shifts AD back in to hold down inflation. That is monetary offset.')],
+    [tr('The government borrows heavily, interest rates rise and firms delay new factories.'),1,tr('Higher interest rates in the loanable funds market cut private investment. G rises, I falls.')],
+    [tr('After a tax cut, a family saves the money because it expects taxes to rise later.'),2,tr('Saving a tax cut in expectation of future taxes is Ricardian equivalence.')],
+    [tr('At full employment the government hires engineers away from private firms.'),1,tr('With no idle workers, government hiring just takes resources from the private sector.')],
+    [tr('The central bank sells bonds to keep spending growth steady after a fiscal expansion.'),0,tr('Contractionary monetary policy that cancels a fiscal expansion is monetary offset.')],
+    [tr('Investors fear a heavily indebted government will default, so they pull back spending and investment.'),1,tr('This is the Argentina case: private spending falls by more than G rises, over 100% crowding out.')]
+  ],tr('Next case'));
+
+
+  function assume(host){const a=host.dataset.assume;if(!a)return;const p=make('p','g-assume',a,host.querySelector('.g-plot')||host);if(host.dataset.assumeZh){const s=make('span','zh-full',host.dataset.assumeZh,p);s.lang='zh-Hant';}}
+  window.EconWidgets={mount(root){root.querySelectorAll('[data-widget]').forEach(host=>{const init=W_[host.dataset.widget];if(init&&!host.dataset.ready){host.dataset.ready='1';init(host);assume(host);}});}};
+})();
+</script>
+<script>
+(() => {
+ const toc=document.getElementById('toc'),rail=document.getElementById('rail'),button=document.getElementById('tocBtn');
+ const headings=[...document.querySelectorAll('.doc > h2,.doc > h3')];
+ headings.forEach(h=>{const li=document.createElement('li'),a=document.createElement('a');li.className=h.tagName.toLowerCase();li.dataset.id=h.id;a.href='#'+h.id;a.textContent=h.childNodes[0].textContent.trim();li.append(a);toc.append(li);});
+ const spy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;toc.querySelectorAll('.on').forEach(a=>a.classList.remove('on'));const a=toc.querySelector('[data-id="'+e.target.id+'"] a');if(a)a.classList.add('on');}),{rootMargin:'-100px 0px -65% 0px'});headings.forEach(h=>spy.observe(h));
+ function close(){rail.classList.remove('open');button.setAttribute('aria-expanded','false');}
+ button.addEventListener('click',()=>{const open=rail.classList.toggle('open');button.setAttribute('aria-expanded',String(open));});
+ toc.addEventListener('click',e=>{if(e.target.closest('a'))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rail.classList.contains('open')){close();button.focus();}});
+ const all=document.getElementById('qaAll');all.addEventListener('click',()=>{const ds=[...document.querySelectorAll('.qa details')],open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);all.textContent=open?'Hide all answers':'Show all answers';});
+ window.EconWidgets.mount(document);
+})();
+</script>
+</body></html>
